@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Góly 2027</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#f3e8ff,#fff);color:#3b2a5a;text-align:center}
+h1{font-size:2.2rem;margin:20px 0 4px;color:#9b6bd6}#p{margin:0 0 14px}
+#g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:900px;margin:0 auto;padding:10px}
+.c{aspect-ratio:1;border-radius:12px;background:#fff;border:2px solid #d9c3f5;display:flex;align-items:center;justify-content:center;padding:6px;font-size:clamp(9px,2vw,15px);cursor:pointer;position:relative;overflow:hidden;box-shadow:0 2px 6px #0001}
+.c.d{border-color:#9b6bd6;padding:0}.c img{width:100%;height:100%;object-fit:cover}
+.c .x{position:absolute;top:2px;right:4px;background:#fffc;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:13px}
+#m{display:none;position:fixed;inset:0;background:#000a;align-items:center;justify-content:center}
+#m div{background:#fff;padding:20px;border-radius:16px;max-width:320px}
+button{margin:6px;padding:8px 14px;border:0;border-radius:10px;background:#9b6bd6;color:#fff;cursor:pointer}
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap');
+body{font-family:'Quicksand',system-ui,sans-serif;background:linear-gradient(135deg,#f3e8ff,#ffe3f1 50%,#e0ecff) fixed;min-height:100vh}
+h1{font-family:'Pacifico',cursive;font-size:3rem;background:linear-gradient(90deg,#9b6bd6,#ff6fb5);-webkit-background-clip:text;color:transparent;text-shadow:none;margin-bottom:6px}
+#bar{max-width:420px;height:14px;margin:0 auto 16px;background:#fff;border-radius:99px;overflow:hidden;border:2px solid #d9c3f5}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b6bd6,#ff6fb5);transition:width .6s}
+.c{transition:transform .2s,box-shadow .2s;font-weight:700;flex-direction:column;gap:4px;background:rgba(255,255,255,.85);backdrop-filter:blur(4px)}
+.c:hover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 8px 18px #9b6bd655}
+.c b{font-size:1.6em;font-weight:400}
+.c.d{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.f{position:fixed;top:-20px;font-size:22px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+button{background:linear-gradient(90deg,#9b6bd6,#ff6fb5)}
+</style></head><body><h1>Góly 2027 ✨</h1><p id="p"></p><div id="bar"><i></i></div><div id="g"></div>
+<div id="m"><div><h3 id="t"></h3><input type="file" id="f" accept="image/*"><br>
+<button id="r">Odebrat fotku</button><button id="cl">Zavřít</button></div></div>
+<input type="hidden">
+<script>
+let prev=-1;const E=["📚","🏅","🏆","💪","🎭","🕌","🏛️","🇩🇪","🌍","💯","🎓","🌐","🤝","🏃‍♀️","📖","🥈","🎤","🔧","🎨","✨","👗","📝","✍️","🚩","🤸‍♀️"],G=["Každý měsíc alespoň jednu knížku (celkem 12+)", "1 ředitelská pochvala", "Být v okresním kole olympiády", "Zvládnout přitah", "Jít do Národního divadla", "Naučit se nazpaměť alespoň půlku Kur'anu", "Být zase zvolena v parlamentu", "Němčina plynule", "Nový jazyk na úroveň A2.1", "Samé jedničky", "Navštívit 1 den otevřených dveří", "Zkusit nějaký model (UN nebo OSN)", "Pražský studentský summit", "Uběhnout 21 km", "Přečíst jednu knihu v němčině a v angličtině", "Dokončit stříbrnou úroveň DofE", "5minutový projev na náhodné téma (10 min příprava)", "Změnit jednu věc ve škole", "Vytvořit obraz formátu A3", "Lepší side profile", "Vzít si někam šaty, které odkládám", "Analýza 1 libovolné knihy", "Úvaha, 300 slov", "Umět všechny vlajky světa", "Zvládnout hvězdu (gymnastika)"],K='goly2027';let S=JSON.parse(localStorage.getItem(K)||'{}'),cur=0;
+const g=document.getElementById('g'),m=document.getElementById('m');
+function draw(){g.innerHTML='';G.forEach((t,i)=>{const c=document.createElement('div');c.className='c'+(S[i]?' d':'');
+c.innerHTML=S[i]?'<img src="'+S[i]+'"><span class="x" onclick="event.stopPropagation();ed('+i+')">✎</span>':'<b>'+E[i]+'</b>'+t;
+c.onclick=()=>ed(i);g.appendChild(c)});
+const n=Object.keys(S).length;document.querySelector('#bar i').style.width=n/25*100+'%';if(n>prev)boom();prev=n;p.textContent=n+' / 25 splněno'+(n==25?' 🎉 Bingo!':'')}
+function ed(i){cur=i;t.textContent=G[i];m.style.display='flex'}
+cl.onclick=()=>m.style.display='none';
+r.onclick=()=>{delete S[cur];save();m.style.display='none'};
+f.onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image();im.onload=()=>{
+const s=400,cv=document.createElement('canvas');cv.width=cv.height=s;const x=cv.getContext('2d');
+const k=Math.min(im.width,im.height);x.drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,s,s);
+S[cur]=cv.toDataURL('image/jpeg',.8);save();m.style.display='none';f.value=''};im.src=URL.createObjectURL(file)};
+function save(){localStorage.setItem(K,JSON.stringify(S));draw()}
+function boom(){if(prev<0)return;for(let i=0;i<30;i++){const s=document.createElement('span');s.className='f';s.textContent=['💜','✨','🎉','🌸'][i%4];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+draw();
+</script></body></html>
